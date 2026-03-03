@@ -2,3 +2,5 @@ pdf/*
 *.xlsx
 config.ini
 .v
+build/*
+*.spec
