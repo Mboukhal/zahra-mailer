@@ -16,6 +16,10 @@ EXEL_PATH = config["FILES"]["excel_path"]
 PDF_DIR = config["FILES"]["pdf_dir"]
 EMAIL_COL = config["EXCEL"]["email_col"]
 FULL_NAME_COL = config["EXCEL"]["full_name_col"]
+
+MESSAGE_SUBJECT = config["EMAIL"]["subject"]
+MESSAGE_BODY = config["EMAIL"]["message"]
+
 SMTP_SERVER = "smtp.gmail.com"
 SMTP_PORT = 465
 
@@ -72,8 +76,8 @@ def send_email(to_email, name, file_path):
     msg = EmailMessage()
     msg['From'] = GMAIL_USER
     msg['To'] = to_email
-    msg['Subject'] = f"Your Subject Here"
-    msg.set_content(f"Dear {name},\n\nYour email body here.")
+    msg['Subject'] = MESSAGE_SUBJECT.replace("{name}", name)
+    msg.set_content(MESSAGE_BODY.replace("{name}", name))
 
     # Read PDF file as binary
     with open(file_path, 'rb') as f:
